@@ -1,0 +1,37 @@
+<aside class="aside">
+  <section class="sidebar-header">
+    <h3>Angular</h3>
+  </section>
+  <mat-nav-list>
+    @for (item of items(); track item.id) {
+      @if(!item.children) {
+        <mat-list-item class="list-item" [routerLink]="['/', item.uri]">
+          <mat-icon>{{item.icon}}</mat-icon>
+          <span>{{ item.label }}</span>
+        </mat-list-item>
+      } @else {
+        <mat-list-item class="my-2" (click)="update(item.id)" [activated]="item.children.isActive">
+          <div class="list-item-with-children">
+            <div class="sublist-item-info">
+              <mat-icon>{{item.icon}}</mat-icon>
+              <span>{{ item.label }}</span>
+            </div>
+            <mat-icon
+              [fontIcon]="item.children.isActive ? 'keyboard_control_key': 'keyboard_arrow_down'"
+            />
+          </div>
+        </mat-list-item>
+        @if(item.children.isActive) {
+          <mat-nav-list class="sublist">
+            @for (subItem of item.children.items; track subItem.id) {
+              <mat-list-item class="list-item" [routerLink]="[`/${item.uri}/${subItem.uri}`]">
+                <mat-icon>{{subItem.icon}}</mat-icon>
+                <span>{{ subItem.label }}</span>
+              </mat-list-item>
+            }
+          </mat-nav-list>
+        }
+      }
+    }
+  </mat-nav-list>
+</aside>

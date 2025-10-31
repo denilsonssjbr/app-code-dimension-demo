@@ -1,0 +1,53 @@
+.aside {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+}
+
+.list {}
+
+:host {
+  ::ng-deep {
+    mat-list-item {
+      .mat-mdc-list-item-unscoped-content {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        gap: 6px;
+      }
+    }
+  }
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.list-item-with-children {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+}
+
+.sublist {
+  margin-left: 16px;
+}
+
+.sublist-item {
+
+}
+
+.sublist-item-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+}

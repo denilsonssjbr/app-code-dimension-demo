@@ -1,0 +1,18 @@
+<section class="snack">
+  <section class="snack-icon">
+    <mat-icon>check_circle</mat-icon>
+  </section>
+  <section class="snackbar-main">
+    <div class="snackbar-header">
+      <h1 matSnackBarLabel>{{ matSnackBarData.title }}</h1>
+    </div>
+    <div class="snackbar-content" matSnackBarLabel>
+      <span>{{ matSnackBarData.message }}</span>
+    </div>
+    <div matSnackBarActions class="snackbar-actions">
+      <button matButton matSnackBarAction (click)="snackBarRef.dismissWithAction()">Fechar</button>
+    </div>
+  </section>
+</section>
+
+

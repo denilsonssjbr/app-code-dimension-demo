@@ -1,0 +1,29 @@
+.snack {
+  display: flex;
+}
+
+.snack-icon {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.snackbar-header {
+  h1 {
+    font: var(--mat-sys-body-large-font);
+  }
+}
+
+.snackbar-content {
+
+}
+
+.snack-main {
+  display: flex;
+}
+
+.snackbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}

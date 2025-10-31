@@ -1,0 +1,23 @@
+@use '@angular/material' as mat;
+
+:root {
+  .snack-bar-success-feedback {
+    @include mat.snack-bar-overrides((
+      container-color: var(--custom-color-success),
+      supporting-text-color: var(--mat-sys-on-surface),
+      button-color: var(--mat-sys-on-surface),
+    ));
+  }
+  .snack-bar-error-feedback {
+    @include mat.snack-bar-overrides((
+      button-color: orange,
+      container-color: red,
+    ));
+  }
+  .snack-bar-info-feedback {
+    @include mat.snack-bar-overrides((
+      button-color: orange,
+      container-color: red,
+    ));
+  }
+}

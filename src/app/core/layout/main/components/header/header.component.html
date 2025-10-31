@@ -1,0 +1,58 @@
+<header>
+  <mat-toolbar class="toolbar">
+    <mat-toolbar-row class="toolbar-row">
+      <section class="header-left-item">
+        <button matIconButton (click)="toggleMenu.emit()">
+          <mat-icon>menu</mat-icon>
+        </button>
+        <span>Dimension Code App</span>
+      </section>
+      <section class="second-element">
+        <button matMiniFab [matMenuTriggerFor]="themeMenu">
+          <mat-icon
+            class="example-icon"
+            aria-hidden="false"
+            aria-label="Example user verified icon">
+            {{selectedTheme().icon}}
+          </mat-icon>
+        </button>
+        <mat-menu #themeMenu="matMenu">
+          @for (theme of themes(); track theme.name) {
+            <button mat-menu-item (click)="onToggleTheme(theme.name)">
+              <mat-icon class="example-icon" aria-hidden="false" aria-label="Example user verified icon">
+                {{theme.icon}}
+              </mat-icon>
+              {{theme.name | titlecase }}
+            </button>
+          }
+        </mat-menu>
+        <button matMiniFab [matMenuTriggerFor]="flagMenu" aria-label="Example icon button with a menu icon">
+          <app-custom-icon name="us-flag"></app-custom-icon>
+        </button>
+        <mat-menu #flagMenu="matMenu">
+          <button mat-menu-item>
+            <div class="button-flag">
+              <app-custom-icon name="us-flag"></app-custom-icon>
+              English (US)
+            </div>
+          </button>
+          <button mat-menu-item>
+            <div class="button-flag">
+              <app-custom-icon name="br-flag"></app-custom-icon>
+              Brasileiro (BR)
+            </div>
+          </button>
+        </mat-menu>
+        <button matMiniFab [matMenuTriggerFor]="menu" aria-label="Example icon button with a menu icon">
+          <mat-icon class="example-icon" aria-hidden="false" aria-label="Example user verified icon">
+            account_circle
+          </mat-icon>
+        </button>
+        <mat-menu #menu="matMenu">
+          <button mat-menu-item>Profile</button>
+          <button mat-menu-item>Logout</button>
+        </mat-menu>
+      </section>
+    </mat-toolbar-row>
+  </mat-toolbar>
+</header>

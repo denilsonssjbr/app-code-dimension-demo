@@ -1,0 +1,19 @@
+<mat-sidenav-container class="sidenav-container" autosize>
+  <mat-sidenav
+    #drawer
+    fixedInViewport
+    [mode]="(isHandset$ | async) ? 'over' : 'side'"
+    [opened]="(isHandset$ | async) === false"
+    class="h-full">
+    <app-sidebar (toggleMenu)="toggleMenu()" />
+  </mat-sidenav>
+  <mat-sidenav-content class="sidenav-content">
+    <app-header (toggleMenu)="drawer.toggle()" />
+    <main class="main">
+      <router-outlet />
+      <ng-content></ng-content>
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+
+

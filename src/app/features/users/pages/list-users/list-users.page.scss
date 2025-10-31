@@ -1,0 +1,28 @@
+@use '@angular/material' as mat;
+
+:root {
+  .chip-inactive {
+    @include mat.chips-overrides((
+      disabled-label-text-color: red,
+      disabled-outline-color: red,
+      elevated-selected-container-color: red,
+      flat-disabled-selected-container-color: red,
+      focus-outline-color: red,
+      focus-state-layer-color: red,
+      focus-state-layer-opacity: red,
+      hover-state-layer-color: red,
+      hover-state-layer-opacity: red,
+      label-text-color: red,
+    ));
+  }
+
+  .chip-active {
+    @include mat.chips-overrides((
+      disabled-label-text-color: #FFFFFF,
+      label-text-color: #FFFFFF,
+      disabled-outline-color: red,
+      elevated-selected-container-color: green,
+      flat-disabled-selected-container-color: green
+    ));
+  }
+}

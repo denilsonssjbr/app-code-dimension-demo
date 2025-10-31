@@ -1,0 +1,13 @@
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+.mat-form-field {
+  margin-bottom: 18px;
+}
+
+.submit-container {
+  display: flex;
+  justify-content: flex-end;
+}

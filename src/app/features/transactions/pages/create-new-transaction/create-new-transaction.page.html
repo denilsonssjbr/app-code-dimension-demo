@@ -1,0 +1,51 @@
+<form [formGroup]="form()" class="form" (ngSubmit)="onFormSubmit()">
+  <mat-form-field class="mat-form-field" appearance="outline">
+    <mat-label>Título</mat-label>
+    <input
+      type="text"
+      matInput
+      placeholder="Digite o título da transação"
+      formControlName="title"
+      required
+    >
+    @if(invalidControl('title','required')) {
+      <mat-error>Campo Obrigatório!</mat-error>
+    }
+  </mat-form-field>
+  <mat-form-field class="mat-form-field" appearance="outline">
+    <mat-label>Valor</mat-label>
+    <input
+      #myNumberInput
+      matInput
+
+      placeholder="Digite o valor da transação"
+      formControlName="value"
+      mask="separator.2"
+      required
+    >
+    <span matTextPrefix>R$ </span>
+    @if (invalidControl('title','required')) {
+      <mat-error>Campo Obrigatório!</mat-error>
+    }
+  </mat-form-field>
+  <div class="mat-form-field">
+    <mat-button-toggle-group
+      name="fontStyle"
+      formControlName="type">
+      @for (transactionType of transactionsType(); track transactionType.type) {
+        <mat-button-toggle [value]="transactionType.type">{{transactionType.label}}</mat-button-toggle>
+      }
+    </mat-button-toggle-group>
+    @if(invalidControl('type','required')) {
+      <mat-error>Campo Obrigatório!</mat-error>
+    }
+  </div>
+  <div class="submit-container">
+    <button
+      type="submit"
+      matButton="filled"
+      [disabled]="form().invalid">
+      Salvar
+    </button>
+  </div>
+</form>

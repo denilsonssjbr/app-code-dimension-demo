@@ -1,0 +1,35 @@
+
+
+.toolbar-row {
+  display: flex;
+  flex-direction: row;
+
+  justify-content: space-between;
+  margin: 0 auto;
+}
+
+.second-element {
+  display: flex;
+  gap: 4px;
+}
+
+.button-flag {
+  display: flex;
+  align-items: center;
+}
+
+.mdc-button__label {
+  display: flex;
+  align-items: center;
+}
+
+.header-item {
+  display: flex;
+  align-items: center;
+}
+
+.header-left-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}

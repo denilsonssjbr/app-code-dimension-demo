@@ -1,0 +1,18 @@
+@use '@angular/material' as mat;
+
+@use '../theme-colors' as theme-colors;
+
+:root {
+  --custom-button-border-radius: 8px;
+  --custom-button-filled-label-text-color: light-dark(white, white);
+  @include mat.button-overrides((
+  ));
+
+  .mat-mdc-unelevated-button, .mat-mdc-unelevated-button .mdc-button__ripple {
+    border-radius: var(--mat-button-filled-container-shape, var(--custom-button-border-radius));
+  }
+  .mat-mdc-unelevated-button:not(:disabled) {
+    color: var(--custom-button-filled-label-text-color, var(--mat-sys-on-primary));
+    background-color: var(--custom-bootstrap-button-light-primary);
+  }
+}

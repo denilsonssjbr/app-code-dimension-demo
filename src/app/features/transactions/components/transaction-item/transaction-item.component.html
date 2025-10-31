@@ -1,0 +1,18 @@
+<mat-card class="card">
+  <mat-card-content class="card-content">
+    <mat-card-title class="card-title">{{ transaction().title }}</mat-card-title>
+    <mat-card-subtitle class="card-subtitle">
+      <app-transaction-item-value [transaction]="transaction()" />
+    </mat-card-subtitle>
+  </mat-card-content>
+  <mat-card-actions class="card-actions">
+    <button matButton="filled" (click)="remove.emit(transaction())">
+      <mat-icon>delete</mat-icon>
+      Remover
+    </button>
+    <button matButton="filled" (click)="edit.emit(transaction())">
+      <mat-icon>edit</mat-icon>
+      Editar
+    </button>
+  </mat-card-actions>
+</mat-card>
